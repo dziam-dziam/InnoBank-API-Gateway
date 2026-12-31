@@ -34,7 +34,7 @@ public class WebClientConfig {
     private static WebClient.Builder webClient(String url) {
         HttpClient httpClient = HttpClient.create()
                 .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 2000)
-                .responseTimeout(Duration.ofSeconds(5));
+                .responseTimeout(Duration.ofSeconds(15));
         return WebClient.builder().baseUrl(url).clientConnector(new ReactorClientHttpConnector(httpClient));
     }
 }
